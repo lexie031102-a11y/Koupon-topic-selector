@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Koupon Topic Selector</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Koupon Weekly Collections</p>
+          <h1>Topic Selector</h1>
+        </div>
+        <button id="runButton" class="primary-button" type="button">Run Recommendations</button>
+      </header>
+
+      <section class="workspace">
+        <aside class="input-panel">
+          <div class="panel-section">
+            <h2>Data</h2>
+            <label class="file-drop">
+              <span>Current search report</span>
+              <input id="currentSearch" type="file" accept=".csv,text/csv">
+            </label>
+            <label class="file-drop">
+              <span>Previous search report</span>
+              <input id="previousSearch" type="file" accept=".csv,text/csv">
+            </label>
+            <label class="file-drop">
+              <span>Order reports</span>
+              <input id="orderFiles" type="file" accept=".csv,text/csv" multiple>
+            </label>
+          </div>
+
+          <div class="panel-section">
+            <h2>Rotation</h2>
+            <label>
+              Last week topics
+              <textarea id="lastWeekTopics" rows="4" placeholder="One topic per line or comma-separated"></textarea>
+            </label>
+            <label>
+              Two weeks ago topics
+              <textarea id="twoWeeksTopics" rows="4" placeholder="One topic per line or comma-separated"></textarea>
+            </label>
+            <label>
+              Older recent topics
+              <textarea id="olderTopics" rows="4" placeholder="Optional: past 3-8 weeks"></textarea>
+            </label>
+          </div>
+
+          <div class="panel-section">
+            <h2>Market Notes</h2>
+            <label>
+              Koupon homepage / trending notes
+              <textarea id="kouponNotes" rows="5" placeholder="Example: solar lights page shows pool, e-bike, ice maker, sofa..."></textarea>
+            </label>
+            <label>
+              Amazon / Target notes
+              <textarea id="competitorNotes" rows="5" placeholder="Example: Amazon pushes toys, gaming, back to school supplies..."></textarea>
+            </label>
+          </div>
+        </aside>
+
+        <section class="results-panel">
+          <div class="status-row">
+            <div id="statusText">Upload reports, add notes, then run.</div>
+            <button id="copyButton" class="secondary-button" type="button" disabled>Copy Report</button>
+          </div>
+
+          <div id="summary" class="summary-grid"></div>
+
+          <div class="output-layout">
+            <section>
+              <h2>Final 4</h2>
+              <div id="finalTopics" class="topic-list empty-state">No results yet.</div>
+            </section>
+            <section>
+              <h2>Backups</h2>
+              <div id="backupTopics" class="topic-list empty-state">No backups yet.</div>
+            </section>
+          </div>
+
+          <section class="report-section">
+            <h2>Report Draft</h2>
+            <pre id="reportDraft">The generated report will appear here.</pre>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
